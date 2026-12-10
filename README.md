@@ -2,11 +2,36 @@
 
 Write Badger badge apps in VS Code, with the live emulator in an editor group on the right. Python stays in VS Code's native editor on the left, so your existing AI tools, Git, search, refactoring, undo, and extensions work with normal project files.
 
+![Badger extension installed in VS Code](media/BadgerGitHub.png)
+
 ## Install
 
-1. In VS Code, run **Extensions: Install from VSIX…**.
-2. Select `badger-simulator-0.1.3.vsix` from this project.
-3. Open your app folder, then run **Badger: Open Emulator** from the Command Palette. An app folder contains `__init__.py` and its assets.
+The compiled `badger-simulator-0.1.3.vsix` is not included in the repository: `.gitignore` excludes VSIX files, and no compiled VSIX is currently available in [Releases](https://github.com/crnicholson/badge-sim-extension/releases). You can build it on your own computer.
+
+### Generate the VSIX
+
+Install [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org/) 22 or newer, then open a terminal and run these commands in order:
+
+```sh
+git clone https://github.com/crnicholson/badge-sim-extension.git
+cd badge-sim-extension
+npm ci
+npm run package
+```
+
+`npm ci` installs the dependencies from the lockfile. `npm run package` checks, builds, and packages the extension as `badger-simulator-0.1.3.vsix` in the repository root. Review and use code with caution.
+
+### Install in VS Code
+
+From the repository folder, run:
+
+```sh
+code --install-extension badger-simulator-0.1.3.vsix
+```
+
+If the `code` command is unavailable, or if you prefer the graphical interface, open the Extensions view in VS Code, select **… > Install from VSIX…**, and choose the generated file in the `badge-sim-extension` folder.
+
+The extension is installed in VS Code, not just in this repository. You can then open any other app folder containing `__init__.py` and its assets and run **Badger: Open Emulator** from the Command Palette (`Ctrl+Shift+P` or `Cmd+Shift+P` on macOS), without keeping the `badge-sim-extension` folder open.
 
 Use **Badger: New App** or **Badger: Browse Apps and Examples** to start a project. Opening a bundled app or example creates a complete local copy in a folder you choose. Existing folders are never overwritten. App folders created outside the current workspace are added to Explorer.
 
